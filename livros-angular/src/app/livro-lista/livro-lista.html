@@ -1,0 +1,21 @@
+<h2>Lista de Livros</h2>
+
+<table border="1" cellpadding="8">
+  <tr>
+    <th>Título</th>
+    <th>Resumo</th>
+    <th>Autores</th>
+    <th>Editora</th>
+    <th>Ação</th>
+  </tr>
+
+  <tr *ngFor="let livro of livros">
+    <td>{{ livro.titulo }}</td>
+    <td>{{ livro.resumo }}</td>
+    <td>{{ livro.autores.join(', ') }}</td>
+    <td>{{ getNomeEditora(livro.codEditora) }}</td>
+    <td>
+      <button (click)="excluir(livro.codigo)">Excluir</button>
+    </td>
+  </tr>
+</table>

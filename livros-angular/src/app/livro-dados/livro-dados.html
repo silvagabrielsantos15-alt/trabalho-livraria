@@ -1,0 +1,29 @@
+<h2>Cadastrar Livro</h2>
+
+<form>
+  <p>
+    <label>Título:</label><br />
+    <input type="text" name="titulo" [(ngModel)]="titulo" />
+  </p>
+
+  <p>
+    <label>Resumo:</label><br />
+    <textarea name="resumo" [(ngModel)]="resumo"></textarea>
+  </p>
+
+  <p>
+    <label>Autores:</label><br />
+    <textarea name="autores" [(ngModel)]="autores"></textarea>
+  </p>
+
+  <p>
+    <label>Editora:</label><br />
+    <select name="codEditora" [(ngModel)]="codEditora">
+      <option *ngFor="let editora of editoras" [value]="editora.codEditora">
+        {{ editora.nome }}
+      </option>
+    </select>
+  </p>
+
+  <button type="button" (click)="incluir()">Salvar</button>
+</form>
